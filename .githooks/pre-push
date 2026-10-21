@@ -12,5 +12,9 @@ while read -r local_ref local_oid remote_ref remote_oid; do
     esac
 
     [ "$remote_ref" = "refs/heads/mybranch" ] || continue
-    "$repo_root/scripts/check_fork_supply_chain.sh" "$local_oid"
+    case "$remote_oid" in
+        "$zero_oid"|"$zero_oid_sha256") baseline="$local_oid" ;;
+        *) baseline="$remote_oid" ;;
+    esac
+    "$repo_root/scripts/check_fork_supply_chain.sh" "$local_oid" "$baseline"
 done

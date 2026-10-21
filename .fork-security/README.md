@@ -1,7 +1,9 @@
 # Upstream security approval
 
-Before merging a newer `upstream/main`, review current LiteLLM advisories and release provenance, inspect the proposed commit and artifacts without executing them, and scan for published indicators of compromise
+Every merge that introduces a newer `upstream/main` commit requires its own review record. Copy `review.template` to `reviews/<full-upstream-sha>.review`, complete the review, set a validity window of no more than seven days, and commit the record before merging upstream
 
-After the review passes, replace the SHA in `approved-upstream-commit` with the exact reviewed upstream commit and commit that approval before running the merge. The merge and push hooks reject any newer upstream commit. An active incident, unclear provenance, missing evidence, or failed scan blocks approval
+Each check must be based on current evidence rather than a permanent allowlist or blocklist. Review authoritative advisories and incident notices, verify the upstream commit and release provenance, inspect changes to release workflows and dependencies, scan source and packaged contents without executing them, scan the built container, and record immutable artifact digests. Set `decision=approve` only when every check passes. Put concise references, commands, report paths, checksums, and digests in `evidence`
+
+The merge and push hooks reject missing, stale, incomplete, mismatched, or expired review records. Published indicators of compromise remain supplemental tripwires and are not treated as proof that an otherwise unknown release is safe
 
 Run `make install-hooks` once in each clone or worktree. Git hooks are local and GitHub web merges bypass them, so merge upstream through a clone with the hooks installed

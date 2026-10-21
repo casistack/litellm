@@ -1,0 +1,14 @@
+review_version=1
+upstream_commit=<full-upstream-sha>
+reviewed_at_epoch=<unix-epoch-seconds>
+valid_until_epoch=<unix-epoch-seconds-no-more-than-seven-days-later>
+decision=<approve-or-block>
+advisories=<pass-or-fail>
+commit_provenance=<pass-or-fail>
+release_workflow_diff=<pass-or-fail>
+dependency_diff=<pass-or-fail>
+source_scan=<pass-or-fail>
+package_scan=<pass-or-fail>
+container_scan=<pass-or-fail>
+immutable_artifacts=<pass-or-fail>
+evidence=<references-commands-report-paths-checksums-and-digests>
