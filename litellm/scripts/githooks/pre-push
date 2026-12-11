@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+repo_root=$(git rev-parse --show-toplevel)
+zero_oid=0000000000000000000000000000000000000000
+zero_oid_sha256=0000000000000000000000000000000000000000000000000000000000000000
+
+while read -r local_ref local_oid remote_ref remote_oid; do
+    case "$local_oid" in
+        "$zero_oid"|"$zero_oid_sha256") continue ;;
+    esac
+
+    [ "$remote_ref" = "refs/heads/mybranch" ] || continue
+    case "$remote_oid" in
+        "$zero_oid"|"$zero_oid_sha256") baseline="$local_oid" ;;
+        *) baseline="$remote_oid" ;;
+    esac
+    "$repo_root/litellm/scripts/check_fork_supply_chain.sh" "$local_oid" "$baseline"
+done

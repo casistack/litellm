@@ -1,10 +1,7 @@
 version: "3.11"
 services:
   litellm:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    image: ghcr.io/berriai/litellm:${DOCKER_TAG:-main-latest}
+    image: ghcr.io/berriai/litellm@sha256:0332cbebc41c9f6dfaa6b51f8519ab331d6ce84d9bbe828073831b79a7c34d6a
     command:
       - --config
       - /app/config/config.yaml
