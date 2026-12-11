@@ -1,0 +1,14 @@
+review_version=1
+upstream_commit=7490ecc89fd00257c18863e8e6b09a02a55db864
+reviewed_at_epoch=1797005370
+valid_until_epoch=1797610170
+decision=approve
+advisories=pass
+commit_provenance=pass
+release_workflow_diff=pass
+dependency_diff=pass
+source_scan=pass
+package_scan=pass
+container_scan=pass
+immutable_artifacts=pass
+evidence=.fork-security/reviews/2026-12-11-evidence.md, source main 7490ecc89, deployment ONLY signed LTS1.108.30 index0332cbebc41c9f6dfaa6b51f8519ab331d6ce84d9bbe828073831b79a7c34d6a, wheel049d68102cef7267008a756a5c3d4efe4c4b41adf2e432ce0dd20d79044e0c31, JWT and SSO disabled, residual medium findings documented, no source-build approval
